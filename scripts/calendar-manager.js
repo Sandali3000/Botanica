@@ -5,7 +5,7 @@ class CalendarManager {
     this.currentDate = new Date();
     this.initializeNotifications();
   }
-
+//fggvg
   async initializeNotifications() {
     if ('Notification' in window) {
       const permission = await Notification.requestPermission();
