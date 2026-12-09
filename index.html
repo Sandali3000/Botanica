@@ -1,595 +1,555 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <link rel="icon" href="assets/icons/leaf.png" type="image/png" />
-    <title>Botanica | Open Source Plant Collection</title>
 
-    <!-- 🤖 Botanica Chatbot Configuration -->
-    <script>
-      window.BOTANICA_CONFIG = {
-        // Get your Gemini API key from: https://aistudio.google.com/app/apikey
-        GEMINI_API_KEY: "your_gemini_api_key_here",
-        DEBUG_MODE: false,
-        MAX_MESSAGES_HISTORY: 20,
-        AUTO_FOCUS_INPUT: true,
-      };
-    </script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <link rel="icon" href="assets/icons/leaf.png" type="image/png" />
+  <title>Botanica | Open Source Plant Collection</title>
 
-    <link rel="stylesheet" href="styles/main.css" />
-    <link rel="stylesheet" href="styles/components.css" />
-    <link rel="stylesheet" href="styles/responsive.css" />
-    <link rel="stylesheet" href="styles/calendar.css" />
-    <link rel="stylesheet" href="styles/dark-theme.css" />
-    <link rel="stylesheet" href="styles/theme-button.css" />
-    <link rel="stylesheet" href="styles/chatbot.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-  </head>
-  <body>
-    <header class="header">
-      <!-- Watering Notifications -->
-      <div class="container">
-        <div class="logo">
-          <i class="fas fa-seedling"></i>
-          <h1>Botanica</h1>
-          <span class="badge">Nature Lovers</span>
-        </div>
-        <nav class="nav">
-          <button
-            title="dashboard"
-            class="nav-btn active"
-            data-page="dashboard"
-          >
-            <i class="fas fa-home"></i>
-            <span>Dashboard</span>
-          </button>
-          <button title="My Plants" class="nav-btn" data-page="collection">
-            <i class="fas fa-leaf"></i>
-            <span>My Plants</span>
-          </button>
-          <button title="Wishlist" class="nav-btn" data-page="wishlist">
-            <i class="fas fa-heart"></i>
-            <span>Wishlist</span>
-          </button>
-          <button title="Add Plant" class="nav-btn" data-page="add-plant">
-            <i class="fas fa-plus"></i>
-            <span>Add Plant</span>
-          </button>
-          
-          <!-- Tools Dropdown -->
-          <div class="nav-dropdown">
-            <button class="nav-btn dropdown-toggle">
-              <i class="fas fa-tools"></i>
-              <span>Tools</span>
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="dropdown-menu">
-              <button class="dropdown-item" data-page="discover">
-                <i class="fas fa-compass"></i>
-                <span>Discover</span>
-              </button>
-              <button class="dropdown-item" data-page="calendar">
-                <i class="fas fa-calendar-alt"></i>
-                <span>Care Calendar</span>
-              </button>
-              <button class="dropdown-item" id="music-toggle-btn">
-                <i class="fas fa-music"></i>
-                <span>Music <span id="music-status">(Off)</span></span>
-              </button>
-            </div>
-          </div>
-          
-          <!-- Settings Dropdown -->
-          <div class="nav-dropdown">
-            <button class="nav-btn dropdown-toggle">
-              <i class="fas fa-cog"></i>
-              <span>Settings</span>
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="dropdown-menu">
-              <button class="dropdown-item" data-page="about">
-                <i class="fas fa-info-circle"></i>
-                <span>About</span>
-              </button>
-              <button class="dropdown-item" id="theme-toggle-dropdown">
-                <i class="fas fa-moon"></i>
-                <span>Dark Mode</span>
-              </button>
-            </div>
-          </div>
-        </nav>
+  <!-- 🤖 Botanica Chatbot Configuration -->
+  <script>
+    window.BOTANICA_CONFIG = {
+      // Get your Gemini API key from: https://aistudio.google.com/app/apikey
+      GEMINI_API_KEY: "your_gemini_api_key_here",
+      DEBUG_MODE: false,
+      MAX_MESSAGES_HISTORY: 20,
+      AUTO_FOCUS_INPUT: true,
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+  <link rel="stylesheet" href="styles/calendar.css" />
+  <link rel="stylesheet" href="styles/dark-theme.css" />
+  <link rel="stylesheet" href="styles/theme-button.css" />
+  <link rel="stylesheet" href="styles/chatbot.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <header class="header">
+    <!-- Watering Notifications -->
+    <div class="container">
+      <div class="logo">
+        <i class="fas fa-seedling"></i>
+        <h1>Botanica</h1>
+        <span class="badge">Nature Lovers</span>
       </div>
-    </header>
-    <div id="watering-notifications" style="display: none"></div>
+      <nav class="nav">
+        <button title="dashboard" class="nav-btn active" data-page="dashboard">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </button>
+        <button title="My Plants" class="nav-btn" data-page="collection">
+          <i class="fas fa-leaf"></i>
+          <span>My Plants</span>
+        </button>
+        <button title="Wishlist" class="nav-btn" data-page="wishlist">
+          <i class="fas fa-heart"></i>
+          <span>Wishlist</span>
+        </button>
+        <button title="Add Plant" class="nav-btn" data-page="add-plant">
+          <i class="fas fa-plus"></i>
+          <span>Add Plant</span>
+        </button>
 
-    <main class="main">
-      <div class="container">
-        <div id="dashboard" class="page active">
-          <div class="hero">
-            <h2>Welcome to Your Digital Garden</h2>
-            <p>Collect, organize, and track your plant journey</p>
-            <p>
-              "A garden is a grand teacher. It teaches patience and careful
-              watchfulness; it teaches industry and thrift; above all it teaches
-              entire trust."
-            </p>
-            <div class="stats-grid">
-              <div class="stat-card">
-                <i class="fas fa-leaf"></i>
-                <h3 id="total-plants">0</h3>
-                <p>Total Plants</p>
-              </div>
-              <div class="stat-card">
-                <i class="fas fa-tint"></i>
-                <h3 id="needs-water" class="needs-water-count">0</h3>
-                <p>Need Water</p>
-              </div>
-              <div class="stat-card">
-                <i class="fas fa-sun"></i>
-                <h3 id="low-light">0</h3>
-                <p>Low Light</p>
-              </div>
-            </div>
+        <!-- Tools Dropdown -->
+        <div class="nav-dropdown">
+          <button class="nav-btn dropdown-toggle">
+            <i class="fas fa-tools"></i>
+            <span>Tools</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-item" data-page="discover">
+              <i class="fas fa-compass"></i>
+              <span>Discover</span>
+            </button>
+            <button class="dropdown-item" data-page="calendar">
+              <i class="fas fa-calendar-alt"></i>
+              <span>Care Calendar</span>
+            </button>
+            <button class="dropdown-item" id="music-toggle-btn">
+              <i class="fas fa-music"></i>
+              <span>Music <span id="music-status">(Off)</span></span>
+            </button>
           </div>
         </div>
 
-        <div id="collection" class="page">
-          <div class="page-header">
-            <h2>My Plant Collection</h2>
-            <p>
-              "Every plant was once a small seed or cutting. Your collection
-              starts with just one. Happy growing!"
-            </p>
-            <div class="filter-controls">
-              <select id="filter-type">
-                <option value="all">All Plants</option>
+        <!-- Settings Dropdown -->
+        <div class="nav-dropdown">
+          <button class="nav-btn dropdown-toggle">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-item" data-page="about">
+              <i class="fas fa-info-circle"></i>
+              <span>About</span>
+            </button>
+            <button class="dropdown-item" id="theme-toggle-dropdown">
+              <i class="fas fa-moon"></i>
+              <span>Dark Mode</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div id="watering-notifications" style="display: none"></div>
+
+  <main class="main">
+    <div class="container">
+      <div id="dashboard" class="page active">
+        <div class="hero">
+          <h2>Welcome to Your Digital Garden</h2>
+          <p>Collect, organize, and track your plant journey</p>
+          <p>
+            "A garden is a grand teacher. It teaches patience and careful
+            watchfulness; it teaches industry and thrift; above all it teaches
+            entire trust."
+          </p>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <i class="fas fa-leaf"></i>
+              <h3 id="total-plants">0</h3>
+              <p>Total Plants</p>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-tint"></i>
+              <h3 id="needs-water" class="needs-water-count">0</h3>
+              <p>Need Water</p>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-sun"></i>
+              <h3 id="low-light">0</h3>
+              <p>Low Light</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="collection" class="page">
+        <div class="page-header">
+          <h2>My Plant Collection</h2>
+          <p>
+            "Every plant was once a small seed or cutting. Your collection
+            starts with just one. Happy growing!"
+          </p>
+          <div class="filter-controls">
+            <select id="filter-type">
+              <option value="all">All Plants</option>
+              <option value="indoor">Indoor</option>
+              <option value="outdoor">Outdoor</option>
+              <option value="succulent">Succulent</option>
+              <option value="herb">Herb</option>
+              <option value="flowering">Flowering</option>
+            </select>
+            <label for="filter-light" class="sr-only">Filter by light requirement</label>
+            <select id="filter-light">
+              <option value="all">All Light</option>
+              <option value="low">Low Light</option>
+              <option value="medium">Medium Light</option>
+              <option value="bright">Bright Light</option>
+            </select>
+            <label for="filter-watering" class="sr-only">Filter by watering frequency</label>
+            <select id="filter-watering">
+              <option value="all">All Watering</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+            <label for="filter-difficulty" class="sr-only">Filter by difficulty</label>
+            <select id="filter-difficulty">
+              <option value="all">All Difficulty</option>
+              <option value="easy">Easy</option>
+              <option value="moderate">Moderate</option>
+              <option value="hard">Hard</option>
+            </select>
+            <select id="sort-plants">
+              <option value="name">Sort by Name (A-Z)</option>
+              <option value="dateAdded">Sort by Date (Newest)</option>
+            </select>
+
+            <input type="text" id="search-plants" placeholder="Search plants..." />
+          </div>
+        </div>
+        <div id="collection-grid" class="plants-grid"></div>
+      </div>
+
+      <div id="wishlist" class="page">
+        <div class="page-header">
+          <h2>My Wishlist ✨</h2>
+          <p>Plants I want to buy or collect in the future.</p>
+        </div>
+
+        <form id="wishlist-form" class="plant-form">
+          <h3>Add New Wish</h3>
+          <div class="form-group">
+            <label for="wish-name">Plant Name *</label>
+            <input type="text" id="wish-name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="wish-note">Short Note (e.g., price, care tip, location)</label>
+            <textarea id="wish-note" rows="2"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="wish-link">Online Store/Reference Link</label>
+            <input type="url" id="wish-link" placeholder="https://store-link.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="wish-image">Optional Image</label>
+            <div class="image-upload">
+              <div class="upload-area" id="wish-upload-area">
+                <i class="fas fa-camera"></i>
+                <p>Click to upload image</p>
+                <input type="file" id="wish-image" accept="image/*" hidden />
+              </div>
+              <div class="image-preview hidden" id="wish-image-preview">
+                <img id="wish-preview-img" src="" alt="Preview" />
+                <button type="button" id="wish-remove-image" class="btn-remove">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-bookmark"></i>
+              Add to Wishlist
+            </button>
+          </div>
+        </form>
+
+        <div class="wishlist-items-section">
+          <h3>My Saved Wishes</h3>
+          <div id="wishlist-grid" class="plants-grid"></div>
+        </div>
+      </div>
+
+      <div id="add-plant" class="page">
+        <div class="page-header">
+          <h2>Add New Plant</h2>
+          <p>
+            Ready to welcome a new green friend? 🌱 Every plant brings joy and
+            life to your space!
+          </p>
+        </div>
+        <form id="plant-form" class="plant-form">
+          <div class="form-group">
+            <label class="add-new-plant" for="plant-image">Plant Image</label>
+            <div class="image-upload">
+              <div class="upload-area" id="upload-area">
+                <i class="fas fa-camera"></i>
+                <p>Click to upload image</p>
+                <input type="file" id="plant-image" accept="image/*" hidden />
+              </div>
+              <div class="image-preview hidden" id="image-preview">
+                <img id="preview-img" src="" alt="Preview" />
+                <button type="button" id="remove-image" class="btn-remove">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="add-new-plant" for="plant-name">Plant Name *</label>
+            <input type="text" id="plant-name" required />
+          </div>
+
+          <div class="form-group">
+            <label class="add-new-plant" for="plant-species">Species</label>
+            <input type="text" id="plant-species" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="add-new-plant" for="plant-type">Plant Type</label>
+              <select id="plant-type">
                 <option value="indoor">Indoor</option>
                 <option value="outdoor">Outdoor</option>
                 <option value="succulent">Succulent</option>
                 <option value="herb">Herb</option>
-                <option value="flowering">Flowering</option>
+                <option value="flower">Flowering</option>
               </select>
-              <label for="filter-light" class="sr-only"
-                >Filter by light requirement</label
-              >
-              <select id="filter-light">
-                <option value="all">All Light</option>
+            </div>
+            <div class="form-group">
+              <label class="add-new-plant" for="light-requirement">Light Requirement</label>
+              <select id="light-requirement">
                 <option value="low">Low Light</option>
                 <option value="medium">Medium Light</option>
                 <option value="bright">Bright Light</option>
               </select>
-              <label for="filter-watering" class="sr-only"
-                >Filter by watering frequency</label
-              >
-              <select id="filter-watering">
-                <option value="all">All Watering</option>
-                <option value="daily">Daily</option>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="add-new-plant" for="watering-frequency">Watering Frequency</label>
+              <select id="watering-frequency">
                 <option value="weekly">Weekly</option>
+                <option value="daily">Daily</option>
                 <option value="monthly">Monthly</option>
               </select>
-              <label for="filter-difficulty" class="sr-only"
-                >Filter by difficulty</label
-              >
-              <select id="filter-difficulty">
-                <option value="all">All Difficulty</option>
+            </div>
+            <div class="form-group">
+              <label class="add-new-plant" for="difficulty">Difficulty</label>
+              <select id="difficulty">
                 <option value="easy">Easy</option>
                 <option value="moderate">Moderate</option>
                 <option value="hard">Hard</option>
               </select>
-              <select id="sort-plants">
-                <option value="name">Sort by Name (A-Z)</option>
-                <option value="dateAdded">Sort by Date (Newest)</option>
-              </select>
-
-              <input
-                type="text"
-                id="search-plants"
-                placeholder="Search plants..."
-              />
             </div>
-          </div>
-          <div id="collection-grid" class="plants-grid"></div>
-        </div>
-
-        <div id="wishlist" class="page">
-          <div class="page-header">
-            <h2>My Wishlist ✨</h2>
-            <p>Plants I want to buy or collect in the future.</p>
+            +
           </div>
 
-          <form id="wishlist-form" class="plant-form">
-            <h3>Add New Wish</h3>
-            <div class="form-group">
-              <label for="wish-name">Plant Name *</label>
-              <input type="text" id="wish-name" required />
-            </div>
-
-            <div class="form-group">
-              <label for="wish-note"
-                >Short Note (e.g., price, care tip, location)</label
-              >
-              <textarea id="wish-note" rows="2"></textarea>
-            </div>
-
-            <div class="form-group">
-              <label for="wish-link">Online Store/Reference Link</label>
-              <input
-                type="url"
-                id="wish-link"
-                placeholder="https://store-link.com"
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="wish-image">Optional Image</label>
-              <div class="image-upload">
-                <div class="upload-area" id="wish-upload-area">
-                  <i class="fas fa-camera"></i>
-                  <p>Click to upload image</p>
-                  <input type="file" id="wish-image" accept="image/*" hidden />
-                </div>
-                <div class="image-preview hidden" id="wish-image-preview">
-                  <img id="wish-preview-img" src="" alt="Preview" />
-                  <button
-                    type="button"
-                    id="wish-remove-image"
-                    class="btn-remove"
-                  >
-                    <i class="fas fa-times"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn-primary">
-                <i class="fas fa-bookmark"></i>
-                Add to Wishlist
-              </button>
-            </div>
-          </form>
-
-          <div class="wishlist-items-section">
-            <h3>My Saved Wishes</h3>
-            <div id="wishlist-grid" class="plants-grid"></div>
+          <div class="form-group">
+            <label class="add-new-plant" for="plant-notes">Care Notes</label>
+            <textarea id="plant-notes" rows="4"
+              placeholder="Watering schedule, special care instructions..."></textarea>
           </div>
-        </div>
 
-        <div id="add-plant" class="page">
-          <div class="page-header">
-            <h2>Add New Plant</h2>
-            <p>
-              Ready to welcome a new green friend? 🌱 Every plant brings joy and
-              life to your space!
-            </p>
-          </div>
-          <form id="plant-form" class="plant-form">
-            <div class="form-group">
-              <label class="add-new-plant" for="plant-image">Plant Image</label>
-              <div class="image-upload">
-                <div class="upload-area" id="upload-area">
-                  <i class="fas fa-camera"></i>
-                  <p>Click to upload image</p>
-                  <input type="file" id="plant-image" accept="image/*" hidden />
-                </div>
-                <div class="image-preview hidden" id="image-preview">
-                  <img id="preview-img" src="" alt="Preview" />
-                  <button type="button" id="remove-image" class="btn-remove">
-                    <i class="fas fa-times"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="add-new-plant" for="plant-name">Plant Name *</label>
-              <input type="text" id="plant-name" required />
-            </div>
-
-            <div class="form-group">
-              <label class="add-new-plant" for="plant-species">Species</label>
-              <input type="text" id="plant-species" />
-            </div>
+          <div class="watering-schedule-form">
+            <h3 style="color: var(--primary); margin-bottom: 16px">
+              💧 Watering Schedule
+            </h3>
 
             <div class="form-row">
               <div class="form-group">
-                <label class="add-new-plant" for="plant-type">Plant Type</label>
-                <select id="plant-type">
-                  <option value="indoor">Indoor</option>
-                  <option value="outdoor">Outdoor</option>
-                  <option value="succulent">Succulent</option>
-                  <option value="herb">Herb</option>
-                  <option value="flower">Flowering</option>
-                </select>
+                <label for="watering-schedule-frequency">Watering Frequency (days)</label>
+                <input type="number" id="watering-frequency" min="1" max="365" value="7" />
               </div>
-              <div class="form-group">
-                <label class="add-new-plant" for="light-requirement"
-                  >Light Requirement</label
-                >
-                <select id="light-requirement">
-                  <option value="low">Low Light</option>
-                  <option value="medium">Medium Light</option>
-                  <option value="bright">Bright Light</option>
-                </select>
-              </div>
-            </div>
 
-            <div class="form-row">
               <div class="form-group">
-                <label class="add-new-plant" for="watering-frequency"
-                  >Watering Frequency</label
-                >
-                <select id="watering-frequency">
-                  <option value="weekly">Weekly</option>
-                  <option value="daily">Daily</option>
-                  <option value="monthly">Monthly</option>
-                </select>
+                <label for="reminder-time">Reminder Time</label>
+                <input type="time" id="reminder-time" value="09:00" />
               </div>
-              <div class="form-group">
-                <label class="add-new-plant" for="difficulty">Difficulty</label>
-                <select id="difficulty">
-                  <option value="easy">Easy</option>
-                  <option value="moderate">Moderate</option>
-                  <option value="hard">Hard</option>
-                </select>
-              </div>
-              +
             </div>
 
             <div class="form-group">
-              <label class="add-new-plant" for="plant-notes">Care Notes</label>
-              <textarea
-                id="plant-notes"
-                rows="4"
-                placeholder="Watering schedule, special care instructions..."
-              ></textarea>
+              <label for="last-watered">Last Watered Date</label>
+              <input type="date" id="last-watered" />
             </div>
-
-            <div class="watering-schedule-form">
-              <h3 style="color: var(--primary); margin-bottom: 16px">
-                💧 Watering Schedule
-              </h3>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="watering-schedule-frequency"
-                    >Watering Frequency (days)</label
-                  >
-                  <input
-                    type="number"
-                    id="watering-frequency"
-                    min="1"
-                    max="365"
-                    value="7"
-                  />
-                </div>
-
-                <div class="form-group">
-                  <label for="reminder-time">Reminder Time</label>
-                  <input type="time" id="reminder-time" value="09:00" />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="last-watered">Last Watered Date</label>
-                <input type="date" id="last-watered" />
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="button" id="cancel-btn" class="btn-secondary">
-                Cancel
-              </button>
-              <button type="submit" class="btn-primary">
-                <i class="fas fa-plus add-new-plant"></i>
-                <div class="add-new-plant">Add to Collection</div>
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div id="about" class="page">
-          <div class="page-header">
-            <h2>About Botanica</h2>
-            <p>Your digital companion in the world of plants</p>
           </div>
-          <div class="about-content">
-            <div class="about-hero">
-              <div class="about-hero-content">
-                <h2>Cultivating Green Connections</h2>
+
+          <div class="form-actions">
+            <button type="button" id="cancel-btn" class="btn-secondary">
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-plus add-new-plant"></i>
+              <div class="add-new-plant">Add to Collection</div>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="about" class="page">
+        <div class="page-header">
+          <h2>About Botanica</h2>
+          <p>Your digital companion in the world of plants</p>
+        </div>
+        <div class="about-content">
+          <div class="about-hero">
+            <div class="about-hero-content">
+              <h2>Cultivating Green Connections</h2>
+              <p>
+                Where technology meets nature, creating beautiful digital
+                gardens for plant lovers worldwide.
+              </p>
+              <div class="hero-stats">
+                <div class="hero-stat">
+                  <span class="stat-number">10K+</span>
+                  <span class="stat-label">Happy Plant Parents</span>
+                </div>
+                <div class="hero-stat">
+                  <span class="stat-number">50K+</span>
+                  <span class="stat-label">Plants Tracked</span>
+                </div>
+                <div class="hero-stat">
+                  <span class="stat-number">100+</span>
+                  <span class="stat-label">Plant Species</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-section mission-section">
+            <div class="section-header">
+              <i class="fas fa-bullseye"></i>
+              <h3>Our Mission</h3>
+            </div>
+            <div class="mission-content">
+              <div class="mission-text">
                 <p>
-                  Where technology meets nature, creating beautiful digital
-                  gardens for plant lovers worldwide.
+                  At Botanica, we believe that everyone can be a successful
+                  plant parent. Our mission is to provide plant enthusiasts
+                  with the tools and knowledge they need to cultivate thriving
+                  indoor and outdoor gardens.
                 </p>
-                <div class="hero-stats">
-                  <div class="hero-stat">
-                    <span class="stat-number">10K+</span>
-                    <span class="stat-label">Happy Plant Parents</span>
-                  </div>
-                  <div class="hero-stat">
-                    <span class="stat-number">50K+</span>
-                    <span class="stat-label">Plants Tracked</span>
-                  </div>
-                  <div class="hero-stat">
-                    <span class="stat-number">100+</span>
-                    <span class="stat-label">Plant Species</span>
-                  </div>
-                </div>
+                <p>
+                  We're committed to making plant care accessible, enjoyable,
+                  and rewarding for everyone - from seasoned gardeners to
+                  first-time plant owners.
+                </p>
               </div>
-            </div>
-
-            <div class="about-section mission-section">
-              <div class="section-header">
-                <i class="fas fa-bullseye"></i>
-                <h3>Our Mission</h3>
-              </div>
-              <div class="mission-content">
-                <div class="mission-text">
-                  <p>
-                    At Botanica, we believe that everyone can be a successful
-                    plant parent. Our mission is to provide plant enthusiasts
-                    with the tools and knowledge they need to cultivate thriving
-                    indoor and outdoor gardens.
-                  </p>
-                  <p>
-                    We're committed to making plant care accessible, enjoyable,
-                    and rewarding for everyone - from seasoned gardeners to
-                    first-time plant owners.
-                  </p>
-                </div>
-                <div class="mission-image">
-                  <div class="floating-elements">
-                    <div class="floating-element element-1">
-                      <i class="fas fa-leaf"></i>
-                    </div>
-                    <div class="floating-element element-2">
-                      <i class="fas fa-seedling"></i>
-                    </div>
-                    <div class="floating-element element-3">
-                      <i class="fas fa-spa"></i>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="about-section features-section">
-              <div class="section-header">
-                <i class="fas fa-star"></i>
-                <h3>What We Offer</h3>
-              </div>
-              <div class="features-grid">
-                <div class="feature-card">
-                  <div class="feature-icon">
-                    <i class="fas fa-clipboard-list"></i>
-                  </div>
-                  <h4>Plant Collection Management</h4>
-                  <p>
-                    Keep track of all your plants in one place with detailed
-                    care information and history.
-                  </p>
-                  <div class="feature-badge">Organized</div>
-                </div>
-                <div class="feature-card">
-                  <div class="feature-icon">
-                    <i class="fas fa-lightbulb"></i>
-                  </div>
-                  <h4>Care Tips & Guides</h4>
-                  <p>
-                    Access expert advice and comprehensive guides for various
-                    plant species.
-                  </p>
-                  <div class="feature-badge">Knowledge</div>
-                </div>
-                <div class="feature-card">
-                  <div class="feature-icon">
-                    <i class="fas fa-calendar-alt"></i>
-                  </div>
-                  <h4>Smart Reminders</h4>
-                  <p>
-                    Never forget to water your plants again with our intelligent
-                    care scheduling system.
-                  </p>
-                  <div class="feature-badge">Convenient</div>
-                </div>
-                <div class="feature-card">
-                  <div class="feature-icon">
-                    <i class="fas fa-users"></i>
-                  </div>
-                  <h4>Community Support</h4>
-                  <p>
-                    Connect with fellow plant lovers, share experiences, and
-                    learn from each other.
-                  </p>
-                  <div class="feature-badge">Social</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="about-section story-section">
-              <div class="section-header">
-                <i class="fas fa-book-open"></i>
-                <h3>Our Story</h3>
-              </div>
-              <div class="story-timeline">
-                <div class="timeline-item">
-                  <div class="timeline-year">2023</div>
-                  <div class="timeline-content">
-                    <h4>The Seed Was Planted</h4>
-                    <p>
-                      A group of plant lovers noticed the need for a better way
-                      to track and manage their growing collections.
-                    </p>
-                  </div>
-                </div>
-                <div class="timeline-item">
-                  <div class="timeline-year">2024</div>
-                  <div class="timeline-content">
-                    <h4>First Sprouts</h4>
-                    <p>
-                      Development began on the initial version of Botanica,
-                      focusing on core plant tracking features.
-                    </p>
-                  </div>
-                </div>
-                <div class="timeline-item">
-                  <div class="timeline-year">2025</div>
-                  <div class="timeline-content">
-                    <h4>Full Bloom</h4>
-                    <p>
-                      Botanica launched to the public, helping thousands of
-                      users worldwide care for their plants.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="about-section team-section">
-              <div class="section-header">
-                <i class="fas fa-heart"></i>
-                <h3>Made with Love</h3>
-              </div>
-              <div class="team-grid">
-                <div class="team-card">
-                  <div class="team-avatar">
+              <div class="mission-image">
+                <div class="floating-elements">
+                  <div class="floating-element element-1">
                     <i class="fas fa-leaf"></i>
                   </div>
-                  <h4>Plant Enthusiasts</h4>
+                  <div class="floating-element element-2">
+                    <i class="fas fa-seedling"></i>
+                  </div>
+                  <div class="floating-element element-3">
+                    <i class="fas fa-spa"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-section features-section">
+            <div class="section-header">
+              <i class="fas fa-star"></i>
+              <h3>What We Offer</h3>
+            </div>
+            <div class="features-grid">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h4>Plant Collection Management</h4>
+                <p>
+                  Keep track of all your plants in one place with detailed
+                  care information and history.
+                </p>
+                <div class="feature-badge">Organized</div>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-lightbulb"></i>
+                </div>
+                <h4>Care Tips & Guides</h4>
+                <p>
+                  Access expert advice and comprehensive guides for various
+                  plant species.
+                </p>
+                <div class="feature-badge">Knowledge</div>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h4>Smart Reminders</h4>
+                <p>
+                  Never forget to water your plants again with our intelligent
+                  care scheduling system.
+                </p>
+                <div class="feature-badge">Convenient</div>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-users"></i>
+                </div>
+                <h4>Community Support</h4>
+                <p>
+                  Connect with fellow plant lovers, share experiences, and
+                  learn from each other.
+                </p>
+                <div class="feature-badge">Social</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-section story-section">
+            <div class="section-header">
+              <i class="fas fa-book-open"></i>
+              <h3>Our Story</h3>
+            </div>
+            <div class="story-timeline">
+              <div class="timeline-item">
+                <div class="timeline-year">2023</div>
+                <div class="timeline-content">
+                  <h4>The Seed Was Planted</h4>
                   <p>
-                    Our team shares a passion for all things green and growing.
+                    A group of plant lovers noticed the need for a better way
+                    to track and manage their growing collections.
                   </p>
                 </div>
-                <div class="team-card">
-                  <div class="team-avatar">
-                    <i class="fas fa-code"></i>
-                  </div>
-                  <h4>Tech Innovators</h4>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-year">2024</div>
+                <div class="timeline-content">
+                  <h4>First Sprouts</h4>
                   <p>
-                    We combine technology with nature to create beautiful
-                    experiences.
+                    Development began on the initial version of Botanica,
+                    focusing on core plant tracking features.
                   </p>
                 </div>
-                <div class="team-card">
-                  <div class="team-avatar">
-                    <i class="fas fa-hands-helping"></i>
-                  </div>
-                  <h4>Community Builders</h4>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-year">2025</div>
+                <div class="timeline-content">
+                  <h4>Full Bloom</h4>
                   <p>
-                    We believe in the power of community and shared knowledge.
+                    Botanica launched to the public, helping thousands of
+                    users worldwide care for their plants.
                   </p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!--<div id="calendar" class="page">
+          <div class="about-section team-section">
+            <div class="section-header">
+              <i class="fas fa-heart"></i>
+              <h3>Made with Love</h3>
+            </div>
+            <div class="team-grid">
+              <div class="team-card">
+                <div class="team-avatar">
+                  <i class="fas fa-leaf"></i>
+                </div>
+                <h4>Plant Enthusiasts</h4>
+                <p>
+                  Our team shares a passion for all things green and growing.
+                </p>
+              </div>
+              <div class="team-card">
+                <div class="team-avatar">
+                  <i class="fas fa-code"></i>
+                </div>
+                <h4>Tech Innovators</h4>
+                <p>
+                  We combine technology with nature to create beautiful
+                  experiences.
+                </p>
+              </div>
+              <div class="team-card">
+                <div class="team-avatar">
+                  <i class="fas fa-hands-helping"></i>
+                </div>
+                <h4>Community Builders</h4>
+                <p>
+                  We believe in the power of community and shared knowledge.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--<div id="calendar" class="page">
           <div class="page-header">
             <h2>Plant Care Calendar</h2>
             <p>Track and manage your plant care schedules</p>
@@ -615,489 +575,396 @@
           </div>
         </div>-->
 
-        <!-- calendar for reminders -->
-        <div id="calendar" class="page">
-          <div class="page-header">
-            <h2>🌿 Care Calendar</h2>
-          </div>
-
-          <div class="calendar-controls">
-            <div class="calendar-nav">
-              <button id="prev-month">◀</button>
-              <h3 id="current-month"></h3>
-              <button id="next-month">▶</button>
-            </div>
-            <button id="add-reminder" class="btn-primary">
-              + Add Reminder
-            </button>
-          </div>
-
-          <div class="calendar-header">
-            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
-            <span>Thu</span><span>Fri</span><span>Sat</span>
-          </div>
-
-          <div class="calendar-grid" id="calendar-grid"></div>
-
-          <div class="reminders-list">
-            <h3>Upcoming Care Tasks</h3>
-            <div id="upcoming-reminders"></div>
-          </div>
+      <!-- calendar for reminders -->
+      <div id="calendar" class="page">
+        <div class="page-header">
+          <h2>🌿 Care Calendar</h2>
         </div>
 
-        <div id="discover" class="page">
-          <div class="page-header">
-            <h2>Plant Discovery</h2>
-            <p>Explore common houseplants and gardening tips</p>
+        <div class="calendar-controls">
+          <div class="calendar-nav">
+            <button id="prev-month">◀</button>
+            <h3 id="current-month"></h3>
+            <button id="next-month">▶</button>
           </div>
-          <div class="discovery-grid">
-            <div class="discovery-card">
-              <div class="discovery-icon">
-                <i class="fas fa-spa"></i>
-              </div>
-              <h3>Monstera Deliciosa</h3>
-              <p>
-                Popular indoor plant with unique leaf patterns. Prefers bright,
-                indirect light.
-              </p>
-            </div>
-            <div class="discovery-card">
-              <div class="discovery-icon">
-                <i class="fas fa-leaf"></i>
-              </div>
-              <h3>Snake Plant</h3>
-              <p>Extremely hardy and low maintenance. Perfect for beginners.</p>
-            </div>
-            <div class="discovery-card">
-              <div class="discovery-icon">
-                <i class="fas fa-tree"></i>
-              </div>
-              <h3>Fiddle Leaf Fig</h3>
-              <p>
-                Statement plant that needs consistent care and bright light.
-              </p>
-            </div>
-          </div>
+          <button id="add-reminder" class="btn-primary">
+            + Add Reminder
+          </button>
         </div>
 
-        <div id="help-center" class="page">
-          <div class="page-header">
-            <h2>Help Center</h2>
-            <p>Find answers to common questions.</p>
-          </div>
-          <div class="about-content">
-            <div class="about-section">
-              <h3>How to Add a Plant?</h3>
-              <p>
-                Click the "Add Plant" button in the navigation bar. Fill out the
-                form with your plant's details and upload an image. Click "Add
-                to Collection" to save it.
-              </p>
-              <h3>How Does Storage Work?</h3>
-              <p>
-                This application uses your browser's Local Storage. This means
-                all your plant data is stored directly on your computer. No data
-                is sent to any server. If you clear your browser's cache or
-                data, your plant collection will be erased.
-              </p>
-              <h3>How to Delete a Plant?</h3>
-              <p>
-                Go to the "My Plants" page, click on the plant you want to
-                delete. In the details modal, scroll down and click the "Delete
-                Plant" button.
-              </p>
-            </div>
-          </div>
-        </div>
-        <!-- privacy policy -->
-        <div id="privacy-policy" class="page">
-          <div class="page-header">
-            <h2>Privacy Policy</h2>
-            <p>Your data is your own...</p>
-          </div>
-          <div class="about-content">
-            <div class="about-section">
-              <h3>Data Collection</h3>
-              <p>
-                Botanica is a static application that runs entirely in your web
-                browser. We do not collect, store, transmit, or process any of
-                your personal data on any external servers. All information you
-                enter, including plant names, notes, and uploaded images, is
-                stored locally in your browser's "Local Storage".
-              </p>
-              <h3>Data Security</h3>
-              <p>
-                Your data's security is dependent on the security of your own
-                computer and web browser. We have no access to it. If you use a
-                shared computer, be aware that other users of that computer may
-                _ be able to access your data.
-              </p>
-              <h3>Data Deletion</h3>
-              <p>
-                You can delete your data at any time by (a) deleting individual
-                plants within the app, or (b) clearing your browser's "Local
-                Storage" for this website.
-              </p>
-            </div>
-          </div>
+        <div class="calendar-header">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+          <span>Thu</span><span>Fri</span><span>Sat</span>
         </div>
 
-        <div id="terms-of-service" class="page">
-          <div class="page-header">
-            <h2>Terms of Service</h2>
-            <p>Please read these terms carefully.</p>
-          </div>
-          <div class="about-content">
-            <div class="about-section">
-              <h3>Use of Service</h3>
-              <p>
-                This application is provided "as is" for personal,
-                non-commercial use. You are responsible for any data you enter
-                and for backing up your own data.
-              </p>
-              <h3>Limitation of Liability</h3>
-              <p>
-                The developers of Botanica are not responsible for any loss of
-                data or any other damages that may occur from the use of this
-                application. By using this app, you agree that you are doing so
-                at your own risk.
-              </p>
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <div class="reminders-list">
+          <h3>Upcoming Care Tasks</h3>
+          <div id="upcoming-reminders"></div>
+        </div>
+      </div>
+
+      <div id="discover" class="page">
+        <div class="page-header">
+          <h2>Plant Discovery</h2>
+          <p>Explore common houseplants and gardening tips</p>
+        </div>
+        <div class="discovery-grid">
+          <div class="discovery-card">
+            <div class="discovery-icon">
+              <i class="fas fa-spa"></i>
             </div>
+            <h3>Monstera Deliciosa</h3>
+            <p>
+              Popular indoor plant with unique leaf patterns. Prefers bright,
+              indirect light.
+            </p>
+          </div>
+          <div class="discovery-card">
+            <div class="discovery-icon">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <h3>Snake Plant</h3>
+            <p>Extremely hardy and low maintenance. Perfect for beginners.</p>
+          </div>
+          <div class="discovery-card">
+            <div class="discovery-icon">
+              <i class="fas fa-tree"></i>
+            </div>
+            <h3>Fiddle Leaf Fig</h3>
+            <p>
+              Statement plant that needs consistent care and bright light.
+            </p>
           </div>
         </div>
       </div>
-    </main>
 
-    <div id="plant-modal" class="modal hidden">
-      <div class="modal-content">
-        <button id="close-modal" class="modal-close">
-          <i class="fas fa-times"></i>
-        </button>
-        <div id="modal-content"></div>
+      <div id="help-center" class="page">
+        <div class="page-header">
+          <h2>Help Center</h2>
+          <p>Find answers to common questions.</p>
+        </div>
+        <div class="about-content">
+          <div class="about-section">
+            <h3>How to Add a Plant?</h3>
+            <p>
+              Click the "Add Plant" button in the navigation bar. Fill out the
+              form with your plant's details and upload an image. Click "Add
+              to Collection" to save it.
+            </p>
+            <h3>How Does Storage Work?</h3>
+            <p>
+              This application uses your browser's Local Storage. This means
+              all your plant data is stored directly on your computer. No data
+              is sent to any server. If you clear your browser's cache or
+              data, your plant collection will be erased.
+            </p>
+            <h3>How to Delete a Plant?</h3>
+            <p>
+              Go to the "My Plants" page, click on the plant you want to
+              delete. In the details modal, scroll down and click the "Delete
+              Plant" button.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- privacy policy -->
+      <div id="privacy-policy" class="page">
+        <div class="page-header">
+          <h2>Privacy Policy</h2>
+          <p>Your data is your own...</p>
+        </div>
+        <div class="about-content">
+          <div class="about-section">
+            <h3>Data Collection</h3>
+            <p>
+              Botanica is a static application that runs entirely in your web
+              browser. We do not collect, store, transmit, or process any of
+              your personal data on any external servers. All information you
+              enter, including plant names, notes, and uploaded images, is
+              stored locally in your browser's "Local Storage".
+            </p>
+            <h3>Data Security</h3>
+            <p>
+              Your data's security is dependent on the security of your own
+              computer and web browser. We have no access to it. If you use a
+              shared computer, be aware that other users of that computer may
+              _ be able to access your data.
+            </p>
+            <h3>Data Deletion</h3>
+            <p>
+              You can delete your data at any time by (a) deleting individual
+              plants within the app, or (b) clearing your browser's "Local
+              Storage" for this website.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="terms-of-service" class="page">
+        <div class="page-header">
+          <h2>Terms of Service</h2>
+          <p>Please read these terms carefully.</p>
+        </div>
+        <div class="about-content">
+          <div class="about-section">
+            <h3>Use of Service</h3>
+            <p>
+              This application is provided "as is" for personal,
+              non-commercial use. You are responsible for any data you enter
+              and for backing up your own data.
+            </p>
+            <h3>Limitation of Liability</h3>
+            <p>
+              The developers of Botanica are not responsible for any loss of
+              data or any other damages that may occur from the use of this
+              application. By using this app, you agree that you are doing so
+              at your own risk.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
+  </main>
 
-    <div id="contact-modal" class="modal hidden">
-      <div class="modal-content">
-        <button id="close-contact-modal" class="modal-close">
-          <i class="fas fa-times"></i>
-        </button>
-        <div class="plant-detail">
-          <form id="contact-form" class="plant-form">
-            <h2 style="text-align: center; color: var(--primary)">
-              Contact Us
-            </h2>
-            <p
-              style="
+  <div id="plant-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="modal-close">
+        <i class="fas fa-times"></i>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="contact-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-contact-modal" class="modal-close">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="plant-detail">
+        <form id="contact-form" class="plant-form">
+          <h2 style="text-align: center; color: var(--primary)">
+            Contact Us
+          </h2>
+          <p style="
                 text-align: center;
                 color: var(--text-light);
                 margin-bottom: 2rem;
-              "
-            >
-              Have a question or feedback? Let us know!
-            </p>
+              ">
+            Have a question or feedback? Let us know!
+          </p>
 
-            <div class="form-group">
-              <label for="contact-name">Your Name</label>
-              <input type="text" id="contact-name" required />
-            </div>
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" required />
+          </div>
 
-            <div class="form-group">
-              <label for="contact-email">Your Email</label>
-              <input type="email" id="contact-email" required />
-            </div>
+          <div class="form-group">
+            <label for="contact-email">Your Email</label>
+            <input type="email" id="contact-email" required />
+          </div>
 
-            <div class="form-group">
-              <label for="contact-message">Message</label>
-              <textarea
-                id="contact-message"
-                rows="5"
-                required
-                placeholder="Your message..."
-              ></textarea>
-            </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="5" required placeholder="Your message..."></textarea>
+          </div>
 
-            <div class="form-actions" style="margin-top: 1rem">
-              <button type="submit" class="btn-primary">
-                <i class="fas fa-paper-plane"></i>
-                Send Message
-              </button>
-            </div>
-          </form>
-        </div>
+          <div class="form-actions" style="margin-top: 1rem">
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-paper-plane"></i>
+              Send Message
+            </button>
+          </div>
+        </form>
       </div>
     </div>
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-content">
-          <div class="footer-section">
-            <div class="footer-logo">
-              <i class="fas fa-seedling"></i>
-              <h3>Botanica</h3>
-            </div>
-            <p>
-              Your digital companion for plant care and gardening. Grow your
-              collection and knowledge with us.
-            </p>
-            <div class="social-links">
-              <a href="#" aria-label="Facebook"
-                ><i class="fab fa-facebook"></i
-              ></a>
-              <a href="#" aria-label="Twitter"
-                ><i class="fab fa-twitter"></i
-              ></a>
-              <a href="#" aria-label="Instagram"
-                ><i class="fab fa-instagram"></i
-              ></a>
-              <a
-                href="https://github.com/Sandali3000/Botanica"
-                aria-label="GitHub"
-                ><i class="fab fa-github"></i
-              ></a>
-            </div>
+  </div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-seedling"></i>
+            <h3>Botanica</h3>
           </div>
-
-          <div class="footer-section">
-            <h4>Quick Links</h4>
-            <ul>
-              <li>
-                <a
-                  href="javascript:void(0)"
-                  class="footer-nav-link"
-                  data-page="dashboard"
-                  >Dashboard</a
-                >
-              </li>
-              <li>
-                <a
-                  href="javascript:void(0)"
-                  class="footer-nav-link"
-                  data-page="collection"
-                  >My Plants</a
-                >
-              </li>
-              <li>
-                <a
-                  href="javascript:void(0)"
-                  class="footer-nav-link"
-                  data-page="wishlist"
-                  >Wishlist</a
-                >
-              </li>
-              <li>
-                <a
-                  href="javascript:void(0)"
-                  class="footer-nav-link"
-                  data-page="add-plant"
-                  >Add Plant</a
-                >
-              </li>
-              <li>
-                <a
-                  href="javascript:void(0)"
-                  class="footer-nav-link"
-                  data-page="discover"
-                  >Discover</a
-                >
-              </li>
-              <li>
-                <a
-                  href="javascript:void(0)"
-                  class="footer-nav-link"
-                  data-page="about"
-                  >About</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-section">
-            <h4>Resources</h4>
-            <ul>
-              <li>
-                <a
-                  href="https://www.wikihow.com/Care-for-Indoor-Plants"
-                  target="_blank"
-                  >Plant Care Guide</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="https://unlimitedgreens.com/blogs/blog/seasonal-plant-care?srsltid=AfmBOopGOaeO7dR3ArkCeZsuRH8t8SJBCQh0plWtUTggQl8LxMKLIwS1"
-                  target="_blank"
-                  >Seasonal Tips</a
-                >
-              </li>
-
-              <li>
-                <a
-                  href="https://lazygardener.in/blogs/blog?srsltid=AfmBOoryyfIlZjUdqLdgKoacYKXxrRahvImReQtppuzmZIQH6uXmu1fc"
-                  target="_blank"
-                  >Blog</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-section">
-            <h4>Support</h4>
-            <ul>
-              <li>
-                <a
-                  href="javascript:void(0)"
-                  class="footer-nav-link"
-                  data-page="help-center"
-                  >Help Center</a
-                >
-              </li>
-              <li>
-                <a href="javascript:void(0)" id="contact-us-link">Contact Us</a>
-              </li>
-              <li>
-                <a
-                  href="javascript:void(0)"
-                  class="footer-nav-link"
-                  data-page="privacy-policy"
-                  >Privacy Policy</a
-                >
-              </li>
-              <li>
-                <a
-                  href="javascript:void(0)"
-                  class="footer-nav-link"
-                  data-page="terms-of-service"
-                  >Terms of Service</a
-                >
-              </li>
-            </ul>
+          <p>
+            Your digital companion for plant care and gardening. Grow your
+            collection and knowledge with us.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://github.com/Sandali3000/Botanica" aria-label="GitHub"><i class="fab fa-github"></i></a>
           </div>
         </div>
 
-        <div class="footer-bottom">
-          <p>
-            &copy; 2025 Botanica. Made with <i class="fas fa-heart"></i> for
-            plant lovers everywhere.
-          </p>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li>
+              <a href="javascript:void(0)" class="footer-nav-link" data-page="dashboard">Dashboard</a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" class="footer-nav-link" data-page="collection">My Plants</a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" class="footer-nav-link" data-page="wishlist">Wishlist</a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" class="footer-nav-link" data-page="add-plant">Add Plant</a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" class="footer-nav-link" data-page="discover">Discover</a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" class="footer-nav-link" data-page="about">About</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Resources</h4>
+          <ul>
+            <li>
+              <a href="https://www.wikihow.com/Care-for-Indoor-Plants" target="_blank">Plant Care Guide</a>
+            </li>
+
+            <li>
+              <a href="https://unlimitedgreens.com/blogs/blog/seasonal-plant-care?srsltid=AfmBOopGOaeO7dR3ArkCeZsuRH8t8SJBCQh0plWtUTggQl8LxMKLIwS1"
+                target="_blank">Seasonal Tips</a>
+            </li>
+
+            <li>
+              <a href="https://lazygardener.in/blogs/blog?srsltid=AfmBOoryyfIlZjUdqLdgKoacYKXxrRahvImReQtppuzmZIQH6uXmu1fc"
+                target="_blank">Blog</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li>
+              <a href="javascript:void(0)" class="footer-nav-link" data-page="help-center">Help Center</a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" id="contact-us-link">Contact Us</a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" class="footer-nav-link" data-page="privacy-policy">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" class="footer-nav-link" data-page="terms-of-service">Terms of Service</a>
+            </li>
+          </ul>
         </div>
       </div>
-    </footer>
 
-    <!-- Load CSS files -->
-    <link rel="stylesheet" href="styles/theme-button.css" />
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 Botanica. Made with <i class="fas fa-heart"></i> for
+          plant lovers everywhere.
+        </p>
+      </div>
+    </div>
+  </footer>
 
-    <!-- Simple theme script -->
-    <script src="scripts/simple-theme.js"></script>
+  <!-- Load CSS files -->
+  <link rel="stylesheet" href="styles/theme-button.css" />
 
-    <!-- Chatbot scripts (must load before app.js) -->
-    <script src="scripts/env-config.js"></script>
-    <script src="scripts/chatbot-context.js"></script>
-    <script src="scripts/chatbot-api.js"></script>
-    <script src="scripts/chatbot-widget.js"></script>
+  <!-- Simple theme script -->
+  <script src="scripts/simple-theme.js"></script>
 
-    <!-- App scripts -->
-    <script src="scripts/tooltip.js"></script>
-    <script src="scripts/image-handler.js"></script>
-    <script src="scripts/plant-manager.js"></script>
-    <script src="scripts/wishlist-manager.js"></script>
-    <script src="scripts/calendar-manager.js"></script>
-    <script src="scripts/audio-manager.js"></script>
-    <script src="scripts/search-manager.js"></script>
-    <script src="scripts/app.js"></script>
-    <script src="scripts/scroll_btn.js" defer></script>
-    
-    
+  <!-- Chatbot scripts (must load before app.js) -->
+  <script src="scripts/env-config.js"></script>
+  <script src="scripts/chatbot-context.js"></script>
+  <script src="scripts/chatbot-api.js"></script>
+  <script src="scripts/chatbot-widget.js"></script>
 
-    <script>
-      // Initialize watering system
-      document.addEventListener("DOMContentLoaded", function () {
-        // Initialize plant manager
-        if (typeof plantManager !== "undefined") {
-          plantManager.init();
-        }
+  <!-- App scripts -->
+  <script src="scripts/tooltip.js"></script>
+  <script src="scripts/image-handler.js"></script>
+  <script src="scripts/plant-manager.js"></script>
+  <script src="scripts/wishlist-manager.js"></script>
+  <script src="scripts/calendar-manager.js"></script>
+  <script src="scripts/audio-manager.js"></script>
+  <script src="scripts/search-manager.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/scroll_btn.js" defer></script>
 
-        // Update dashboard stats every 5 seconds
-        setInterval(updateDashboardStats, 5000);
+
+
+  <script>
+    // Initialize watering system
+    document.addEventListener("DOMContentLoaded", function () {
+      // Initialize plant manager
+      if (typeof plantManager !== "undefined") {
+        plantManager.init();
+      }
+
+      // Update dashboard stats every 5 seconds
+      setInterval(updateDashboardStats, 5000);
+    });
+
+    // Update dashboard statistics
+    function updateDashboardStats() {
+      if (typeof plantManager === "undefined" || !plantManager.plants) return;
+
+      const plants = plantManager.plants || [];
+      let needsWater = 0;
+
+      plants.forEach((plant) => {
+        const days = plantManager.getDaysUntilWatering(plant);
+        if (days !== null && days <= 0) needsWater++;
       });
 
-      // Update dashboard statistics
-      function updateDashboardStats() {
-        if (typeof plantManager === "undefined" || !plantManager.plants) return;
-
-        const plants = plantManager.plants || [];
-        let needsWater = 0;
-
-        plants.forEach((plant) => {
-          const days = plantManager.getDaysUntilWatering(plant);
-          if (days !== null && days <= 0) needsWater++;
-        });
-
-        const needsWaterEl = document.getElementById("needs-water");
-        if (needsWaterEl) {
-          needsWaterEl.textContent = needsWater;
-        }
+      const needsWaterEl = document.getElementById("needs-water");
+      if (needsWaterEl) {
+        needsWaterEl.textContent = needsWater;
       }
-    </script>
+    }
+  </script>
 
-    <div class="growing-plant">
-      <div class="plant-pot"></div>
-      <div class="plant-stem"></div>
+  <div class="growing-plant">
+    <div class="plant-pot"></div>
+    <div class="plant-stem"></div>
 
-      <div class="main-leaf leaf-1" style="--rotation: -25deg"></div>
-      <div class="main-leaf leaf-2" style="--rotation: 15deg"></div>
-      <div class="main-leaf leaf-3" style="--rotation: -15deg"></div>
-      <div class="main-leaf leaf-4" style="--rotation: 20deg"></div>
-      <div class="main-leaf leaf-5" style="--rotation: -10deg"></div>
+    <div class="main-leaf leaf-1" style="--rotation: -25deg"></div>
+    <div class="main-leaf leaf-2" style="--rotation: 15deg"></div>
+    <div class="main-leaf leaf-3" style="--rotation: -15deg"></div>
+    <div class="main-leaf leaf-4" style="--rotation: 20deg"></div>
+    <div class="main-leaf leaf-5" style="--rotation: -10deg"></div>
 
-      <div class="flower-bud"></div>
-      <div class="flower">
-        <div class="flower-petal petal-1"></div>
-        <div class="flower-petal petal-2"></div>
-        <div class="flower-petal petal-3"></div>
-        <div class="flower-petal petal-4"></div>
-        <div class="flower-petal petal-5"></div>
-        <div class="flower-petal petal-6"></div>
-        <div class="flower-center"></div>
-      </div>
-
-      <div class="plant-sparkle sparkle-1"></div>
-      <div class="plant-sparkle sparkle-2"></div>
-      <div class="plant-sparkle sparkle-3"></div>
+    <div class="flower-bud"></div>
+    <div class="flower">
+      <div class="flower-petal petal-1"></div>
+      <div class="flower-petal petal-2"></div>
+      <div class="flower-petal petal-3"></div>
+      <div class="flower-petal petal-4"></div>
+      <div class="flower-petal petal-5"></div>
+      <div class="flower-petal petal-6"></div>
+      <div class="flower-center"></div>
     </div>
 
-    <div class="falling-leaves" id="falling-leaves"></div>
+    <div class="plant-sparkle sparkle-1"></div>
+    <div class="plant-sparkle sparkle-2"></div>
+    <div class="plant-sparkle sparkle-3"></div>
+  </div>
 
-    <div class="search-wrapper">
-      <div class="search-container">
-        <input
-          type="text"
-          id="site-search"
-          class="search-input"
-          placeholder="Search..."
-          aria-label="Search website content"
-        />
-        <button class="search-button">
-          <i class="fas fa-search"></i>
-        </button>
-      </div>
-      <div
-        id="search-results"
-        class="search-results-dropdown"
-        style="display: none"
-      >
-        <!-- Search results will be populated here -->
-      </div>
-    </div>
+  <div class="falling-leaves" id="falling-leaves"></div>
 
-    <button onclick="topFunction()" id="scrollupBtn"><b>↑</b></button>
-    
-    <script>
-      // Global function for theme toggle from dropdown
-      function handleThemeToggle() {
-        if (window.app) {
-          window.app.toggleTheme();
-        }
+  <button onclick="topFunction()" id="scrollupBtn"><b>↑</b></button>
+
+  <script>
+    // Global function for theme toggle from dropdown
+    function handleThemeToggle() {
+      if (window.app) {
+        window.app.toggleTheme();
       }
-    </script>
-  </body>
+    }
+  </script>
+</body>
+
 </html>
